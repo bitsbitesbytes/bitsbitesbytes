@@ -11,7 +11,6 @@ Nice to meet you, I'm Shahirul Ikmal!
 - A Product Engineer
 - Currently engaged in work-related projects
 - Writing Codes, Learning New Technologies
-- Motto : Learn, learn, and learn!
 - How to reach me : [shahirulwork@gmail.com](mailto:shahirulwork@gmail.com)
 - Fun Facts : 
     - I love going to the cinemas!
