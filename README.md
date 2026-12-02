@@ -20,7 +20,7 @@ Nice to meet you, I'm Shahirul Ikmal!
 
 # Socials:
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahirul-work/)
-[![Read My Blog](https://img.shields.io/badge/Read%20My%20Blog-4169E1?style=flat&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
+[![Read My Blog](https://img.shields.io/badge/Read_My_Blog-4169E1?style=flat-square&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
 
 # GitHub Stats:
 ![](https://github-readme-streak-stats.herokuapp.com/?user=shahirulprojects&theme=dark&hide_border=false)<br/>
