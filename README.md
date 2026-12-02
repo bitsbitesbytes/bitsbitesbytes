@@ -19,8 +19,8 @@ Nice to meet you, I'm Shahirul Ikmal!
     - I still can't move on from the Paper Towns movie :,)
 
 # Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahirul-work/) 
-[![Read My Blog](https://img.shields.io/badge/Read%20My%20Blog-4169E1?style=for-the-badge&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahirul-work/)
+[![Read My Blog](https://img.shields.io/badge/Read%20My%20Blog-4169E1?style=flat&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
 
 # GitHub Stats:
 ![](https://github-readme-streak-stats.herokuapp.com/?user=shahirulprojects&theme=dark&hide_border=false)<br/>
