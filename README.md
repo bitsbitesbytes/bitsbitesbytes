@@ -20,7 +20,7 @@ Nice to meet you, I'm Shahirul Ikmal!
 
 # Socials:
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahirul-work/) 
-[![Portfolio](https://img.shields.io/badge/Portfolio-purple)](https://shahirul.com/)
+[![Blog](https://img.shields.io/badge/Portfolio-purple)](https://bitsbitesbytes.com/)
 
 # Tech Stack:
 ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=flat-square&logo=c%2B%2B&logoColor=white)
