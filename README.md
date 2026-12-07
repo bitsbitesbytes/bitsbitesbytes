@@ -1,28 +1,39 @@
-<!--[Profile Banner Github](https://github.com/user-attachments/assets/01e041f0-b891-4c5e-9ee7-31b97e642e0f)-->
-<img src="https://user-images.githubusercontent.com/22107794/139580686-887df369-edb8-4bc8-b607-4fbf6d7e4866.gif">
+<a href="https://bitsbitesbytes.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/guild-night.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/guild-day.svg">
+    <img src="assets/guild-day.svg" width="100%" alt="Bits' guild: a mage, a necromancer, an archer and a fighter take turns showing off under a ribbon that says Welcome to Bits' guild, while Goose runs from Amanda across the far hill and the four familiars sit on a notice board that says Say Hi! with hi@bitsbitesbytes.com and bitsbitesbytes.com">
+  </picture>
+</a>
 
-# Holla everyone!
+<h2 align="center">Holla, I'm Bits! Nice to meet you.</h2>
 
-Nice to meet you, I'm Bits!
+<p align="center">
+  By day, I'm a Product Engineer. By night, I'm at the cinema, keeping notes on the best seat in every kind of hall.
+</p>
 
+<p align="center">
+  <a href="mailto:hi@bitsbitesbytes.com"><img src="assets/send-a-letter.svg" width="48%" alt="Send a letter: hi@bitsbitesbytes.com"></a>
+  <a href="https://bitsbitesbytes.com"><img src="assets/visit-the-guild.svg" width="48%" alt="Visit the guild: bitsbitesbytes.com"></a>
+</p>
 
-# Who Am I? 
+<img src="assets/character-sheet.svg" width="100%" alt="Bits' character sheet. Name: Bits. Class: Product Engineer. Main quest: building things at work. Side quest: learning new spells (new tech, mostly). Hideout: the cinema, best seat redacted. Stats: bug catching, certified (probably); cinema trips, so many they ran off the bar; snack loyalty, unbreakable, like a good debugging streak; moving on from the Paper Towns movie, still working on it. Inventory: Oreos and Kinder Bueno for emergencies, a cinema ticket and a notebook of top secret seat notes.">
 
-- A Product Engineer
-- Currently engaged in work-related projects
-- Writing Codes, Learning New Technologies
-- How to reach me : [hi@bitsbitesbytes.com](mailto:hi@bitsbitesbytes.com)
-- Fun Facts : 
-    - I love going to the cinemas!
-    - My love for Oreos and Kinder Buenos is like a programmer's unwavering dedication to debugging - unbreakable! 
-    - I still can't move on from the Paper Towns movie :,)
+<h3 align="center">Quest log</h3>
 
-# Socials:
-[![Read My Blog](https://img.shields.io/badge/Read_My_Blog-4169E1?style=flat-square&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=180,28106A,3A1D9C&amp;border=FFC533&amp;stroke=FFC533&amp;ring=FFC533&amp;fire=FF8AC4&amp;currStreakNum=FBF3E0&amp;sideNums=FBF3E0&amp;currStreakLabel=FFC533&amp;sideLabels=F1E4C6&amp;dates=C9C2F0&amp;border_radius=24">
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24">
+    <img src="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24" alt="Bits' GitHub streak: total contributions, the current streak and the longest streak">
+  </picture>
+</p>
 
-# GitHub Stats:
-![](https://github-readme-streak-stats.herokuapp.com/?user=bitsbitesbytes&theme=dark&hide_border=false)<br/>
+<details>
+  <summary><b>Goose is guarding this box. Please don't open it.</b></summary>
+  <br>
+  <img src="assets/goose-on-duty.svg" width="100%" alt="Goose, the guild's head of security, honks beside his security report: visitor spotted, and very welcome; threat level, very friendly; action taken, one honk (maybe two); stamped all clear">
+  <p align="center"><a href="https://bitsbitesbytes.com/goose">Goose</a> is head of security at the guild. He honks at everyone, it's how he says hello.</p>
+</details>
 
-
-# Random Dev Quote:
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
+<p align="center"><sub>Psst, try this page in dark mode: night falls over the guild.</sub></p>
