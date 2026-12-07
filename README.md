@@ -21,7 +21,7 @@ Nice to meet you, I'm Bits!
 [![Read My Blog](https://img.shields.io/badge/Read_My_Blog-4169E1?style=flat-square&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
 
 # GitHub Stats:
-![](https://github-readme-streak-stats.herokuapp.com/?user=shahirulprojects&theme=dark&hide_border=false)<br/>
+![](https://github-readme-streak-stats.herokuapp.com/?user=bitsbitesbytes&theme=dark&hide_border=false)<br/>
 
 
 # Random Dev Quote:
