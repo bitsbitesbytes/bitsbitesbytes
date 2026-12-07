@@ -3,7 +3,7 @@
 
 # Holla everyone!
 
-Nice to meet you, I'm Shahirul Ikmal!
+Nice to meet you, I'm Bits!
 
 
 # Who Am I? 
@@ -11,14 +11,13 @@ Nice to meet you, I'm Shahirul Ikmal!
 - A Product Engineer
 - Currently engaged in work-related projects
 - Writing Codes, Learning New Technologies
-- How to reach me : [shahirulwork@gmail.com](mailto:shahirulwork@gmail.com)
+- How to reach me : [hi@bitsbitesbytes.com](mailto:hi@bitsbitesbytes.com)
 - Fun Facts : 
     - I love going to the cinemas!
     - My love for Oreos and Kinder Buenos is like a programmer's unwavering dedication to debugging - unbreakable! 
     - I still can't move on from the Paper Towns movie :,)
 
 # Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahirul-work/)
 [![Read My Blog](https://img.shields.io/badge/Read_My_Blog-4169E1?style=flat-square&labelColor=4169E1&color=4169E1)](https://bitsbitesbytes.com)
 
 # GitHub Stats:
