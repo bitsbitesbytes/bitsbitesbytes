@@ -49,10 +49,11 @@
   font-size: 23px;
   fill: #2336c7;
 }
+/* the spacing fills the seal's ring exactly once round at this size */
 .seal-words {
   font-family: 'Yusei Magic';
-  font-size: 12px;
-  letter-spacing: 0.6px;
+  font-size: 13px;
+  letter-spacing: 0.55px;
   fill: #2336c7;
 }
 .redacted-word {
@@ -264,15 +265,19 @@
 <text class="sheet-title" x="70" y="106">Character sheet</text>
 <path class="squiggle" d="M72 128c30-7 60 7 90 0s60-7 90 0 60 7 90 0 60-7 90 0" filter="url(#wobble-fine)"/>
 
-<!-- the seal from the site's certificates, turning slowly -->
-<g transform="translate(1062 104)">
+<!-- the seal from the site's certificates, turning slowly: a sixteen point burst, the dashed ring and the words all
+     share the middle it turns on, and it sits inside the sheet's dashed border with room to spare -->
+<g transform="translate(1056 120)">
   <g class="seal">
-    <path d="M0-62l10 8 13-3 5 12 13 3-1 13 10 9-7 11 4 13-12 6-2 13-13 0-8 10-11-7-12 5-6-12-13-3 1-13-10-8 7-11-3-13 12-6 2-13 13 1 7-11 11 6z" transform="scale(1.06)" fill="#ffc533" stroke="#2336c7" stroke-width="3" stroke-linejoin="round" filter="url(#wobble-fine)"/>
-    <circle r="54" fill="none" stroke="#2336c7" stroke-width="1.6" stroke-dasharray="3 5" opacity=".6"/>
-    <path id="seal-ring" d="M-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/>
-    <text class="seal-words"><textPath href="#seal-ring" startOffset="2%">certified bug catcher · probably ·</textPath></text>
+    <path d="M-1.2 -63.1L11.8 -54L24.5 -58.9L30.3 -45.4L45.7 -45.5L45 -30.7L59.4 -23.9L53.6 -11.3L64.1 -0.5L54.8 10.4L60.1 24.2L45.6 29.7L45.6 44.3L30.7 46.1L25.8 59.5L10.7 54.2L-0.5 64.9L-11.1 54.5L-24.9 58L-29.8 45.9L-44.4 44.7L-45.6 31.5L-58.9 24.7L-54.6 10.9L-64.4 -0.5L-53.8 -10.3L-58.8 -23.4L-45 -31.1L-46 -44.9L-30.4 -44.9L-24.4 -60.1L-10.7 -54.5Z" fill="#ffc533" stroke="#2336c7" stroke-width="3" stroke-linejoin="round" filter="url(#wobble-fine)"/>
+    <!-- forty dashes to the ring exactly (pathLength), so no short dash shows where the ring closes -->
+    <circle r="50" fill="none" stroke="#2336c7" stroke-width="1.6" stroke-dasharray="3 5" pathLength="320" opacity=".6"/>
+    <!-- the words go once round, their spacing set so the ring closes evenly, starting low on the left so that
+         "certified bug catcher" arches over the top while the seal stands still -->
+    <path id="seal-ring" d="M-35.7 11.5a37.5 37.5 0 1 1 71.4 -23a37.5 37.5 0 1 1 -71.4 23" fill="none"/>
+    <text class="seal-words"><textPath href="#seal-ring">certified bug catcher · probably ·&#160;</textPath></text>
   </g>
-  <path d="M-4 -9l4-9 4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6z" fill="#2336c7" transform="translate(0 4)"/>
+  <path d="M0 -17L4.5 -6.2L16.2 -5.3L7.3 2.4L10 13.8L0 7.7L-10 13.8L-7.3 2.4L-16.2 -5.3L-4.5 -6.2Z" fill="#2336c7" stroke="#2336c7" stroke-width="2" stroke-linejoin="round"/>
 </g>
 
 <!-- who Bits is -->

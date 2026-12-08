@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/guild-night.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/guild-day.svg">
-    <img src="assets/guild-day.svg" width="100%" alt="Bits' guild: a mage, a necromancer, an archer and a fighter take turns showing off under a ribbon that says Welcome to Bits' guild, while Goose runs from Amanda across the far hill and the four familiars sit on a notice board that says Say Hi! with hi@bitsbitesbytes.com and bitsbitesbytes.com">
+    <img src="assets/guild-day.svg" width="100%" alt="Bits' guild: a mage, a necromancer, an archer and a fighter show off together under a ribbon that says Welcome to Bits' guild, while Goose runs from Amanda along the hills from one end of the guild to the other and the four familiars sit on a notice board that says Say Hi! with hi@bitsbitesbytes.com and bitsbitesbytes.com">
   </picture>
 </a>
 
