@@ -23,9 +23,27 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=28106A&amp;border=FFC533&amp;stroke=FFC533&amp;ring=FFC533&amp;fire=FF8AC4&amp;currStreakNum=FBF3E0&amp;sideNums=FBF3E0&amp;currStreakLabel=FFC533&amp;sideLabels=F1E4C6&amp;dates=C9C2F0&amp;border_radius=24">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24">
-    <img src="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24" alt="Bits' GitHub streak: total contributions, the current streak and the longest streak">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/quest-graph-night.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/quest-graph-day.svg">
+    <img src="assets/quest-graph-day.svg" width="100%" alt="Bits' contribution graph, drawn like GitHub's: a year of green squares glitches for a moment and settles on the word BitsBitesBytes, under the heading 1 word in the last year">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=28106A&amp;border=FFC533&amp;stroke=FFC533&amp;ring=FFC533&amp;fire=FF8AC4&amp;currStreakNum=FBF3E0&amp;sideNums=FBF3E0&amp;currStreakLabel=FFC533&amp;sideLabels=F1E4C6&amp;dates=C9C2F0&amp;border_radius=24&amp;card_width=165&amp;hide_current_streak=true&amp;hide_longest_streak=true">
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24&amp;card_width=165&amp;hide_current_streak=true&amp;hide_longest_streak=true">
+    <img src="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24&amp;card_width=165&amp;hide_current_streak=true&amp;hide_longest_streak=true" width="32%" alt="Bits' total contributions on GitHub">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/current-streak-night.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/current-streak-day.svg">
+    <img src="assets/current-streak-day.svg" width="32%" alt="Bits' current streak: the counter glitches through numbers, holds 9,999 for a moment, tips an 8 onto its side and settles on infinity, from Day 1 to forever">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=28106A&amp;border=FFC533&amp;stroke=FFC533&amp;ring=FFC533&amp;fire=FF8AC4&amp;currStreakNum=FBF3E0&amp;sideNums=FBF3E0&amp;currStreakLabel=FFC533&amp;sideLabels=F1E4C6&amp;dates=C9C2F0&amp;border_radius=24&amp;card_width=165&amp;hide_total_contributions=true&amp;hide_current_streak=true">
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24&amp;card_width=165&amp;hide_total_contributions=true&amp;hide_current_streak=true">
+    <img src="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24&amp;card_width=165&amp;hide_total_contributions=true&amp;hide_current_streak=true" width="32%" alt="Bits' longest streak on GitHub">
   </picture>
 </p>
 

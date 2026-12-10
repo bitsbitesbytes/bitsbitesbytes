@@ -1,0 +1,492 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 195" width="165" height="195" role="img" aria-labelledby="streak-title">
+<title id="streak-title">Bits' current streak: the counter glitches through numbers, holds 9,999 for a moment, tips an 8 onto its side and settles on infinity, from Day 1 to forever</title>
+<!-- the streak tile on the cream card, like the streak service's tiles beside it in light mode -->
+
+<style>/* the Quest log's current streak tile in the colours the README gives the streak service's tiles beside it: the cream
+   card for light mode and the night sky for dark mode, with the service's own lettering */
+.streak-tile {
+  --card: #fbf3e0;
+  --card-edge: #2336c7;
+  --ring: #4e1fae;
+  --flame: #ff8ac4;
+  --reading: #2336c7;
+  --label: #4e1fae;
+  --range: #172488;
+  --fringe-pink: #ff8ac4;
+  --fringe-teal: #7fe7d6;
+}
+.streak-tile-at-night {
+  --card: #28106a;
+  --card-edge: #ffc533;
+  --ring: #ffc533;
+  --reading: #fbf3e0;
+  --label: #ffc533;
+  --range: #c9c2f0;
+}
+.streak-card {
+  fill: var(--card);
+  stroke: var(--card-edge);
+}
+.streak-ring {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 5;
+}
+.flame {
+  fill: var(--flame);
+}
+.flame-hollow {
+  fill: var(--card);
+}
+.reading,
+.streak-label,
+.streak-range {
+  font-family: 'Segoe UI', Ubuntu, sans-serif;
+  text-anchor: middle;
+}
+.reading {
+  font-size: 28px;
+  font-weight: 700;
+  opacity: 0;
+}
+.reading-long {
+  font-size: 23px;
+}
+.streak-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--label);
+}
+.streak-range {
+  font-size: 12px;
+  fill: var(--range);
+}
+.channel-pink {
+  fill: var(--fringe-pink);
+}
+.channel-teal {
+  fill: var(--fringe-teal);
+}
+.channel-face {
+  fill: var(--reading);
+}
+
+/* one five second round of the counter: infinity until 2.6 seconds, a burst of readings a tenth of a second each,
+   9,999 held from 3.2 to 3.8 as if it had counted, another burst, an 8 turning onto its side from 4 seconds, and
+   infinity again from 4.3 (every glitch below keeps to the same round) */
+.reading-infinity {
+  font-size: 40px;
+  opacity: 1;
+  animation: reading-infinity 5s step-end infinite;
+}
+@keyframes reading-infinity {
+  0% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+.reading-flash {
+  animation: reading-flash 5s step-end infinite;
+}
+@keyframes reading-flash {
+  0% {
+    opacity: 1;
+  }
+  2%,
+  100% {
+    opacity: 0;
+  }
+}
+.reading-7 {
+  animation-delay: 2.6s;
+}
+.reading-404 {
+  animation-delay: 2.7s;
+}
+.reading-1337 {
+  animation-delay: 2.8s;
+}
+.reading-minus-1 {
+  animation-delay: 2.9s;
+}
+.reading-42 {
+  animation-delay: 3s;
+}
+.reading-999 {
+  animation-delay: 3.1s;
+}
+.reading-10000 {
+  animation-delay: 3.8s;
+}
+.reading-nan {
+  animation-delay: 3.9s;
+}
+.reading-9999 {
+  animation: reading-hold 5s step-end 3.2s infinite;
+}
+@keyframes reading-hold {
+  0% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+  }
+}
+/* the 8 tips over into infinity, turning on the ring's middle, where its own group stands it, and stretching as it
+   goes so it lies down as wide as the infinity that takes its place */
+.reading-eight {
+  animation: reading-turn 5s linear 4s infinite;
+}
+@keyframes reading-turn {
+  0% {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+  }
+  6% {
+    opacity: 1;
+    rotate: 90deg;
+    scale: 1 1.7;
+  }
+  6.1%,
+  100% {
+    opacity: 0;
+    rotate: 90deg;
+    scale: 1 1.7;
+  }
+}
+
+/* the colour fringes split off only while the counter glitches, and the face shudders and leans */
+.channel-pink,
+.channel-teal {
+  opacity: 0;
+  animation: 5s step-end infinite;
+}
+.channel-pink {
+  animation-name: split-pink;
+}
+.channel-teal {
+  animation-name: split-teal;
+}
+@keyframes split-pink {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  52% {
+    opacity: 0.9;
+    translate: -2px 0;
+  }
+  55% {
+    translate: -3px 1px;
+  }
+  58% {
+    translate: -1.5px -1px;
+  }
+  61% {
+    translate: -3.5px 0;
+  }
+  64% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  76% {
+    opacity: 0.9;
+    translate: -2.5px 1px;
+  }
+  80% {
+    translate: -3px -1px;
+  }
+  83% {
+    translate: -1.5px 0;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+@keyframes split-teal {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  52% {
+    opacity: 0.9;
+    translate: 2px 0;
+  }
+  55% {
+    translate: 3px -1px;
+  }
+  58% {
+    translate: 1.5px 1px;
+  }
+  61% {
+    translate: 3.5px 0;
+  }
+  64% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  76% {
+    opacity: 0.9;
+    translate: 2.5px -1px;
+  }
+  80% {
+    translate: 3px 1px;
+  }
+  83% {
+    translate: 1.5px 0;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+.channel-face {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: face-shudder 5s step-end infinite;
+}
+@keyframes face-shudder {
+  0% {
+    translate: 0 0;
+    transform: none;
+  }
+  53% {
+    translate: 2px 0;
+  }
+  54% {
+    transform: skewX(-12deg);
+  }
+  55% {
+    transform: none;
+  }
+  56% {
+    translate: -1px 0;
+  }
+  59% {
+    translate: 1.5px 0;
+  }
+  62% {
+    translate: 0 0;
+  }
+  77% {
+    translate: -2px 0;
+    transform: skewX(10deg);
+  }
+  78% {
+    transform: none;
+  }
+  79%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* torn lines of picture flash across the ring, twice each burst */
+.glitch-line {
+  opacity: 0;
+  animation: line-flash 5s step-end infinite;
+}
+.glitch-line-pink {
+  fill: var(--fringe-pink);
+  animation-delay: 2.65s;
+}
+.glitch-line-teal {
+  fill: var(--fringe-teal);
+  animation-delay: 2.95s;
+}
+.glitch-line-face {
+  fill: var(--reading);
+  animation-delay: 3.85s;
+}
+@keyframes line-flash {
+  0% {
+    opacity: 1;
+  }
+  1.6% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  7.6%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* the ring cracks into pieces and shakes during each burst, and the flame sputters, then both steady again */
+.streak-ring {
+  animation: ring-crack 5s step-end infinite;
+}
+@keyframes ring-crack {
+  0% {
+    stroke-dasharray: none;
+  }
+  52% {
+    stroke-dasharray: 40 7 22 5 60 9 30 6;
+  }
+  58% {
+    stroke-dasharray: 18 9 50 4 26 8 70 6;
+  }
+  64% {
+    stroke-dasharray: none;
+  }
+  76% {
+    stroke-dasharray: 34 6 44 10 20 5;
+  }
+  86%,
+  100% {
+    stroke-dasharray: none;
+  }
+}
+.ring-shake {
+  animation: ring-shake 5s step-end infinite;
+}
+@keyframes ring-shake {
+  0% {
+    translate: 0 0;
+  }
+  52% {
+    translate: 1px 0;
+  }
+  55% {
+    translate: -1px 1px;
+  }
+  60% {
+    translate: 0 0;
+  }
+  77% {
+    translate: -1px 0;
+  }
+  82%,
+  100% {
+    translate: 0 0;
+  }
+}
+.flame-sputter {
+  animation: flame-sputter 5s step-end infinite;
+}
+@keyframes flame-sputter {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  52% {
+    opacity: 0.45;
+    translate: 1px 0;
+  }
+  55% {
+    opacity: 1;
+    translate: -1px 0;
+  }
+  59% {
+    opacity: 0.3;
+  }
+  62% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  77% {
+    opacity: 0.5;
+    translate: -1px 0;
+  }
+  81%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* between the glitches the flame breathes, swelling from its foot */
+.flame-breath {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame-breath 1.6s ease-in-out infinite alternate;
+}
+@keyframes flame-breath {
+  to {
+    scale: 1.06 1.1;
+  }
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<svg x="0" y="0" width="165" height="195" viewBox="0 0 165 195" class="streak-tile">
+<defs>
+  <clipPath id="streak-tile-edge"><rect width="165" height="195" rx="24"/></clipPath>
+  <mask id="streak-ring-opening">
+    <rect width="165" height="195" fill="#fff"/>
+    <ellipse cx="82.5" cy="32" rx="13" ry="18" fill="#000"/>
+  </mask>
+</defs>
+<g clip-path="url(#streak-tile-edge)">
+  <rect class="streak-card" x="0.5" y="0.5" width="164" height="194" rx="24"/>
+
+  <g mask="url(#streak-ring-opening)"><g class="ring-shake">
+    <circle class="streak-ring" cx="82.5" cy="71" r="40"/>
+  </g></g>
+
+  <g transform="translate(82.5 19.5)"><g class="flame-sputter"><g class="flame-breath">
+    <path class="flame" d="M0 0C1.2 3.6 8 7.4 8 14.2C8 18.6 4.4 22 0 22C-4.4 22-8 18.6-8 14.2C-8 10.6-5.8 8.2-4.2 6.4C-4 8.8-2.6 10.2-1 10.4C-2 6.8-1.6 3.2 0 0Z"/>
+    <path class="flame-hollow" d="M0.4 11.8C1.6 13.4 4 14.8 4 17.4C4 19.4 2.2 20.6 0 20.6C-2.2 20.6-3.9 19.2-3.9 17.4C-3.9 15.9-3 14.9-2.1 14.3C-1.9 15.4-1.1 16-0.2 16C-0.8 14.6-0.6 13.1 0.4 11.8Z"/>
+  </g></g></g>
+
+  <g class="streak-counter">
+    <g class="channel channel-pink">
+      <text class="reading reading-infinity" x="82.5" y="84">∞</text>
+      <text class="reading reading-flash reading-7" x="82.5" y="80">7</text>
+      <text class="reading reading-flash reading-404" x="82.5" y="80">404</text>
+      <text class="reading reading-flash reading-long reading-1337" x="82.5" y="79">1,337</text>
+      <text class="reading reading-flash reading-minus-1" x="82.5" y="80">-1</text>
+      <text class="reading reading-flash reading-42" x="82.5" y="80">42</text>
+      <text class="reading reading-flash reading-999" x="82.5" y="80">999</text>
+      <text class="reading reading-long reading-9999" x="82.5" y="79">9,999</text>
+      <text class="reading reading-flash reading-long reading-10000" x="82.5" y="79">10,000</text>
+      <text class="reading reading-flash reading-nan" x="82.5" y="80">NaN</text>
+      <g transform="translate(82.5 70)"><text class="reading reading-eight" y="10">8</text></g>
+    </g>
+    <g class="channel channel-teal">
+      <text class="reading reading-infinity" x="82.5" y="84">∞</text>
+      <text class="reading reading-flash reading-7" x="82.5" y="80">7</text>
+      <text class="reading reading-flash reading-404" x="82.5" y="80">404</text>
+      <text class="reading reading-flash reading-long reading-1337" x="82.5" y="79">1,337</text>
+      <text class="reading reading-flash reading-minus-1" x="82.5" y="80">-1</text>
+      <text class="reading reading-flash reading-42" x="82.5" y="80">42</text>
+      <text class="reading reading-flash reading-999" x="82.5" y="80">999</text>
+      <text class="reading reading-long reading-9999" x="82.5" y="79">9,999</text>
+      <text class="reading reading-flash reading-long reading-10000" x="82.5" y="79">10,000</text>
+      <text class="reading reading-flash reading-nan" x="82.5" y="80">NaN</text>
+      <g transform="translate(82.5 70)"><text class="reading reading-eight" y="10">8</text></g>
+    </g>
+    <g class="channel channel-face">
+      <text class="reading reading-infinity" x="82.5" y="84">∞</text>
+      <text class="reading reading-flash reading-7" x="82.5" y="80">7</text>
+      <text class="reading reading-flash reading-404" x="82.5" y="80">404</text>
+      <text class="reading reading-flash reading-long reading-1337" x="82.5" y="79">1,337</text>
+      <text class="reading reading-flash reading-minus-1" x="82.5" y="80">-1</text>
+      <text class="reading reading-flash reading-42" x="82.5" y="80">42</text>
+      <text class="reading reading-flash reading-999" x="82.5" y="80">999</text>
+      <text class="reading reading-long reading-9999" x="82.5" y="79">9,999</text>
+      <text class="reading reading-flash reading-long reading-10000" x="82.5" y="79">10,000</text>
+      <text class="reading reading-flash reading-nan" x="82.5" y="80">NaN</text>
+      <g transform="translate(82.5 70)"><text class="reading reading-eight" y="10">8</text></g>
+    </g>
+    <rect class="glitch-line glitch-line-pink" x="44" y="60" width="58" height="3"/>
+    <rect class="glitch-line glitch-line-teal" x="66" y="76" width="48" height="2"/>
+    <rect class="glitch-line glitch-line-face" x="50" y="88" width="40" height="2"/>
+  </g>
+
+  <text class="streak-label" x="82.5" y="140">Current Streak</text>
+  <text class="streak-range" x="82.5" y="166">Day 1 - forever</text>
+</g>
+</svg>
+
+</svg>

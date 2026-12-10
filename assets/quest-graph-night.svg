@@ -1,0 +1,955 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 190" width="748" height="190" role="img" aria-labelledby="graph-title">
+<title id="graph-title">Bits' contribution graph: a year of green squares glitches for a moment and settles on the word BitsBitesBytes, under the heading 1 word in the last year</title>
+<!-- the contribution graph as GitHub's dark theme draws it, in the system's own lettering like GitHub's page -->
+
+<style>/* the Quest log's contribution graph in GitHub's own colours and lettering: its light theme, and its dark theme on the
+   night copy */
+.quest-graph {
+  --level-0: #eff2f5;
+  --level-1: #aceebb;
+  --level-2: #4ac26b;
+  --level-3: #2da44e;
+  --level-4: #116329;
+  --day-edge: #1f23280d;
+  --words: #1f2328;
+  --quiet-words: #59636e;
+  --box-edge: #d1d9e0;
+}
+.quest-graph-at-night {
+  --level-0: #151b23;
+  --level-1: #033a16;
+  --level-2: #196c2e;
+  --level-3: #2ea043;
+  --level-4: #56d364;
+  --day-edge: #0104090d;
+  --words: #f0f6fc;
+  --quiet-words: #9198a1;
+  --box-edge: #3d444d;
+}
+.graph-heading,
+.graph-label,
+.graph-footer {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+.graph-heading {
+  font-size: 16px;
+  fill: var(--words);
+}
+.graph-label {
+  font-size: 12px;
+  fill: var(--words);
+}
+.graph-footer {
+  font-size: 12px;
+  fill: var(--quiet-words);
+}
+.graph-box {
+  fill: none;
+  stroke: var(--box-edge);
+}
+.day {
+  stroke: var(--day-edge);
+}
+.level-0 {
+  fill: var(--level-0);
+}
+.level-1 {
+  fill: var(--level-1);
+}
+.level-2 {
+  fill: var(--level-2);
+}
+.level-3 {
+  fill: var(--level-3);
+}
+.level-4 {
+  fill: var(--level-4);
+}
+
+/* the made up year: each busy day keeps its green until the glitch reaches it, flickers, and is gone, while some quiet
+   days flash a green as it passes (each day's own delay sits on its square) */
+.made-up {
+  opacity: 0;
+  animation: made-up-flicker-out 0.6s step-end both;
+}
+@keyframes made-up-flicker-out {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    opacity: 0;
+  }
+}
+/* the word's own square under a made up day, hidden until then, flickers in exactly as the made up day flickers out */
+.settling {
+  animation: settling-flicker-in 0.6s step-end both;
+}
+@keyframes settling-flicker-in {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+  85%,
+  100% {
+    opacity: 1;
+  }
+}
+.spark {
+  opacity: 0;
+  animation: spark-flash 0.6s step-end both;
+}
+@keyframes spark-flash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* the words GitHub writes hold until the glitch starts (1.2 seconds in), then flicker into the word's own: the heading
+   as the sweep sets off, the footer's link as it passes the middle */
+.heading-count,
+.footer-count {
+  opacity: 0;
+  animation: words-flicker-out 0.7s step-end 1.1s both;
+}
+.heading-word,
+.footer-word {
+  animation: words-flicker-in 0.7s step-end 1.1s both;
+}
+.footer-count,
+.footer-word {
+  animation-delay: 1.6s;
+}
+@keyframes words-flicker-out {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+    translate: 3px 0;
+  }
+  65% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  80% {
+    opacity: 1;
+    translate: -2px 0;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+@keyframes words-flicker-in {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: -3px 0;
+  }
+  45% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+    translate: 2px 0;
+  }
+  80% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* while the glitch passes, a few weekdays slip sideways for a blink, and once the word has settled two of them twitch
+   now and then, so the graph never looks quite done glitching */
+.weekday-1 {
+  animation: weekday-slip-monday 2.8s step-end both;
+}
+.weekday-3 {
+  animation:
+    weekday-slip-wednesday 2.8s step-end both,
+    weekday-twitch-early 9s step-end 3s infinite;
+}
+.weekday-4 {
+  animation: weekday-slip-thursday 2.8s step-end both;
+}
+.weekday-6 {
+  animation:
+    weekday-slip-saturday 2.8s step-end both,
+    weekday-twitch-late 9s step-end 3s infinite;
+}
+@keyframes weekday-slip-monday {
+  0% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 5px 0;
+  }
+  53% {
+    translate: 0 0;
+  }
+  70% {
+    translate: -3px 0;
+  }
+  72% {
+    translate: 0 0;
+  }
+}
+@keyframes weekday-slip-wednesday {
+  0% {
+    translate: 0 0;
+  }
+  58% {
+    translate: -4px 0;
+  }
+  61% {
+    translate: 0 0;
+  }
+}
+@keyframes weekday-slip-thursday {
+  0% {
+    translate: 0 0;
+  }
+  47% {
+    translate: -4px 0;
+  }
+  49% {
+    translate: 0 0;
+  }
+  62% {
+    translate: 6px 0;
+  }
+  64% {
+    translate: 0 0;
+  }
+}
+@keyframes weekday-slip-saturday {
+  0% {
+    translate: 0 0;
+  }
+  57% {
+    translate: 3px 0;
+  }
+  59% {
+    translate: 0 0;
+  }
+}
+@keyframes weekday-twitch-early {
+  0% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 4px 0;
+  }
+  31% {
+    translate: -2px 0;
+  }
+  32% {
+    translate: 0 0;
+  }
+}
+@keyframes weekday-twitch-late {
+  0% {
+    translate: 0 0;
+  }
+  80% {
+    translate: -3px 0;
+  }
+  81% {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<svg x="0" y="0" width="748" height="190" viewBox="0 0 748 190" class="quest-graph quest-graph-at-night">
+<text class="graph-heading heading-count" x="0" y="18.5">365 contributions in the last year</text>
+<text class="graph-heading heading-word" x="0" y="18.5">1 word in the last year</text>
+<rect class="graph-box" x="0.5" y="32.5" width="747" height="156" rx="6"/>
+<text class="graph-label" x="54.33" y="61">Jan</text>
+<text class="graph-label" x="117.66" y="61">Feb</text>
+<text class="graph-label" x="168.33" y="61">Mar</text>
+<text class="graph-label" x="219" y="61">Apr</text>
+<text class="graph-label" x="282.33" y="61">May</text>
+<text class="graph-label" x="333" y="61">Jun</text>
+<text class="graph-label" x="383.66" y="61">Jul</text>
+<text class="graph-label" x="447" y="61">Aug</text>
+<text class="graph-label" x="497.66" y="61">Sep</text>
+<text class="graph-label" x="548.33" y="61">Oct</text>
+<text class="graph-label" x="611.66" y="61">Nov</text>
+<text class="graph-label" x="662.33" y="61">Dec</text>
+<text class="graph-label" x="23.66" y="87.24">Mon</text>
+<text class="graph-label" x="23.66" y="112.57">Wed</text>
+<text class="graph-label" x="23.66" y="137.9">Fri</text>
+<g class="days">
+<g class="weekday weekday-0">
+  <rect class="day level-0" x="54.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.916s"/>
+  <rect class="day level-0 made-up" x="67.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.916s"/>
+  <rect class="day level-4 settling" x="80.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.664s"/>
+  <rect class="day level-0 made-up" x="80.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.664s"/>
+  <rect class="day level-0" x="92.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="105.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="118.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.929s"/>
+  <rect class="day level-0 made-up" x="118.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.929s"/>
+  <rect class="day level-0 settling" x="130.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.805s"/>
+  <rect class="day level-1 made-up" x="130.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.805s"/>
+  <rect class="day level-0" x="143.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="156.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.946s"/>
+  <rect class="day level-2 made-up" x="156.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.946s"/>
+  <rect class="day level-0" x="168.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="181.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="194.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.057s"/>
+  <rect class="day level-1 made-up" x="194.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.057s"/>
+  <rect class="day level-0" x="206.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="219.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="232.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="244.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.157s"/>
+  <rect class="day level-0 made-up" x="244.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.157s"/>
+  <rect class="day level-4 settling" x="257.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.897s"/>
+  <rect class="day level-0 made-up" x="257.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.897s"/>
+  <rect class="day level-0 settling" x="270.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.08s"/>
+  <rect class="day level-3 made-up" x="270.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.08s"/>
+  <rect class="day level-0" x="282.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="295.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.973s"/>
+  <rect class="day level-0 made-up" x="295.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:0.973s"/>
+  <rect class="day level-0" x="308.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="320.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="333.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-3 spark" x="333.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.12s"/>
+  <rect class="day level-0" x="346.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="358.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="371.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.271s"/>
+  <rect class="day level-1 made-up" x="371.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.271s"/>
+  <rect class="day level-0" x="384.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="396.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="409.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="422.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="434.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="447.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.201s"/>
+  <rect class="day level-1 made-up" x="447.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.201s"/>
+  <rect class="day level-0 settling" x="460.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.367s"/>
+  <rect class="day level-3 made-up" x="460.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.367s"/>
+  <rect class="day level-4 settling" x="472.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.23s"/>
+  <rect class="day level-0 made-up" x="472.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.23s"/>
+  <rect class="day level-4 settling" x="485.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.43s"/>
+  <rect class="day level-0 made-up" x="485.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.43s"/>
+  <rect class="day level-0" x="498.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="510.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="523.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.494s"/>
+  <rect class="day level-2 made-up" x="523.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.494s"/>
+  <rect class="day level-0" x="536.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="548.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.642s"/>
+  <rect class="day level-2 made-up" x="548.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.642s"/>
+  <rect class="day level-0 settling" x="561.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.452s"/>
+  <rect class="day level-4 made-up" x="561.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.452s"/>
+  <rect class="day level-0" x="574.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="574.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.567s"/>
+  <rect class="day level-0" x="586.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="599.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.484s"/>
+  <rect class="day level-2 made-up" x="599.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.484s"/>
+  <rect class="day level-0 settling" x="612.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.525s"/>
+  <rect class="day level-2 made-up" x="612.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.525s"/>
+  <rect class="day level-0 settling" x="624.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.737s"/>
+  <rect class="day level-3 made-up" x="624.83" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.737s"/>
+  <rect class="day level-0" x="637.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="650.16" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="662.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="675.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="688.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.849s"/>
+  <rect class="day level-1 made-up" x="688.16" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.849s"/>
+  <rect class="day level-0" x="700.83" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="713.5" y="66.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="713.5" y="66.17" width="9" height="9" rx="1.5" style="animation-delay:1.88s"/>
+</g>
+<g class="weekday weekday-1">
+  <rect class="day level-0" x="54.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.636s"/>
+  <rect class="day level-0 made-up" x="67.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.636s"/>
+  <rect class="day level-0 settling" x="80.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.731s"/>
+  <rect class="day level-2 made-up" x="80.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.731s"/>
+  <rect class="day level-4 settling" x="92.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.908s"/>
+  <rect class="day level-0 made-up" x="92.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.908s"/>
+  <rect class="day level-0" x="105.5" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="118.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="130.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="143.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.951s"/>
+  <rect class="day level-2 made-up" x="143.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.951s"/>
+  <rect class="day level-4 settling" x="156.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.802s"/>
+  <rect class="day level-1 made-up" x="156.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.802s"/>
+  <rect class="day level-0" x="168.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="181.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.069s"/>
+  <rect class="day level-2 made-up" x="181.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.069s"/>
+  <rect class="day level-0" x="194.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="194.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.082s"/>
+  <rect class="day level-0" x="206.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="206.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.892s"/>
+  <rect class="day level-0 settling" x="219.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.058s"/>
+  <rect class="day level-3 made-up" x="219.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.058s"/>
+  <rect class="day level-0" x="232.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="244.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.004s"/>
+  <rect class="day level-0 made-up" x="244.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.004s"/>
+  <rect class="day level-0" x="257.5" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="270.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.909s"/>
+  <rect class="day level-2 made-up" x="270.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:0.909s"/>
+  <rect class="day level-0" x="282.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="295.5" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-2 spark" x="295.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.249s"/>
+  <rect class="day level-0" x="308.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="320.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.143s"/>
+  <rect class="day level-3 made-up" x="320.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.143s"/>
+  <rect class="day level-4 settling" x="333.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.343s"/>
+  <rect class="day level-0 made-up" x="333.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.343s"/>
+  <rect class="day level-0" x="346.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="358.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.065s"/>
+  <rect class="day level-1 made-up" x="358.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.065s"/>
+  <rect class="day level-0 settling" x="371.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.243s"/>
+  <rect class="day level-4 made-up" x="371.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.243s"/>
+  <rect class="day level-0" x="384.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="396.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.181s"/>
+  <rect class="day level-3 made-up" x="396.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.181s"/>
+  <rect class="day level-0 settling" x="409.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.238s"/>
+  <rect class="day level-1 made-up" x="409.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.238s"/>
+  <rect class="day level-0 settling" x="422.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.168s"/>
+  <rect class="day level-1 made-up" x="422.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.168s"/>
+  <rect class="day level-0" x="434.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="447.5" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="460.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="472.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.3s"/>
+  <rect class="day level-0 made-up" x="472.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.3s"/>
+  <rect class="day level-0" x="485.5" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="498.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.237s"/>
+  <rect class="day level-2 made-up" x="498.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.237s"/>
+  <rect class="day level-0 settling" x="510.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.304s"/>
+  <rect class="day level-3 made-up" x="510.83" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.304s"/>
+  <rect class="day level-0 settling" x="523.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.54s"/>
+  <rect class="day level-1 made-up" x="523.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.54s"/>
+  <rect class="day level-0" x="536.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="548.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="561.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.35s"/>
+  <rect class="day level-2 made-up" x="561.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.35s"/>
+  <rect class="day level-0 settling" x="574.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.577s"/>
+  <rect class="day level-2 made-up" x="574.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.577s"/>
+  <rect class="day level-4" x="586.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="599.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.508s"/>
+  <rect class="day level-3 made-up" x="599.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.508s"/>
+  <rect class="day level-0" x="612.16" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="624.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="637.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.674s"/>
+  <rect class="day level-2 made-up" x="637.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.674s"/>
+  <rect class="day level-0 settling" x="650.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.489s"/>
+  <rect class="day level-2 made-up" x="650.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.489s"/>
+  <rect class="day level-0" x="662.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="675.5" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="688.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.506s"/>
+  <rect class="day level-1 made-up" x="688.16" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.506s"/>
+  <rect class="day level-0" x="700.83" y="78.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="713.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.787s"/>
+  <rect class="day level-1 made-up" x="713.5" y="78.84" width="9" height="9" rx="1.5" style="animation-delay:1.787s"/>
+</g>
+<g class="weekday weekday-2">
+  <rect class="day level-0" x="54.83" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.901s"/>
+  <rect class="day level-0 made-up" x="67.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.901s"/>
+  <rect class="day level-0" x="80.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="92.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.689s"/>
+  <rect class="day level-0 made-up" x="92.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.689s"/>
+  <rect class="day level-0" x="105.5" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="118.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.757s"/>
+  <rect class="day level-0 made-up" x="118.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.757s"/>
+  <rect class="day level-0" x="130.83" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="143.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.866s"/>
+  <rect class="day level-3 made-up" x="143.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.866s"/>
+  <rect class="day level-4 settling" x="156.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.901s"/>
+  <rect class="day level-2 made-up" x="156.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.901s"/>
+  <rect class="day level-4 settling" x="168.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.783s"/>
+  <rect class="day level-1 made-up" x="168.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.783s"/>
+  <rect class="day level-0" x="181.5" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="194.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="206.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.818s"/>
+  <rect class="day level-0 made-up" x="206.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.818s"/>
+  <rect class="day level-4 settling" x="219.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.027s"/>
+  <rect class="day level-0 made-up" x="219.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.027s"/>
+  <rect class="day level-0" x="232.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="244.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.089s"/>
+  <rect class="day level-0 made-up" x="244.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.089s"/>
+  <rect class="day level-0 settling" x="257.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.933s"/>
+  <rect class="day level-1 made-up" x="257.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.933s"/>
+  <rect class="day level-4 settling" x="270.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.96s"/>
+  <rect class="day level-3 made-up" x="270.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.96s"/>
+  <rect class="day level-0 settling" x="282.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.217s"/>
+  <rect class="day level-1 made-up" x="282.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.217s"/>
+  <rect class="day level-4 settling" x="295.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.949s"/>
+  <rect class="day level-0 made-up" x="295.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:0.949s"/>
+  <rect class="day level-0" x="308.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="320.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.143s"/>
+  <rect class="day level-0 made-up" x="320.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.143s"/>
+  <rect class="day level-4 settling" x="333.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.007s"/>
+  <rect class="day level-1 made-up" x="333.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.007s"/>
+  <rect class="day level-4 settling" x="346.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.189s"/>
+  <rect class="day level-0 made-up" x="346.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.189s"/>
+  <rect class="day level-0 settling" x="358.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.351s"/>
+  <rect class="day level-3 made-up" x="358.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.351s"/>
+  <rect class="day level-0 settling" x="371.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.09s"/>
+  <rect class="day level-1 made-up" x="371.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.09s"/>
+  <rect class="day level-4 settling" x="384.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.213s"/>
+  <rect class="day level-1 made-up" x="384.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.213s"/>
+  <rect class="day level-0" x="396.83" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="409.5" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="422.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="434.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.386s"/>
+  <rect class="day level-0 made-up" x="434.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.386s"/>
+  <rect class="day level-4 settling" x="447.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.3s"/>
+  <rect class="day level-0 made-up" x="447.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.3s"/>
+  <rect class="day level-0" x="460.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="472.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.217s"/>
+  <rect class="day level-0 made-up" x="472.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.217s"/>
+  <rect class="day level-0" x="485.5" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="498.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.485s"/>
+  <rect class="day level-3 made-up" x="498.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.485s"/>
+  <rect class="day level-0 settling" x="510.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.393s"/>
+  <rect class="day level-4 made-up" x="510.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.393s"/>
+  <rect class="day level-4 settling" x="523.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.27s"/>
+  <rect class="day level-1 made-up" x="523.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.27s"/>
+  <rect class="day level-0" x="536.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="548.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.611s"/>
+  <rect class="day level-0 made-up" x="548.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.611s"/>
+  <rect class="day level-0 settling" x="561.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.46s"/>
+  <rect class="day level-4 made-up" x="561.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.46s"/>
+  <rect class="day level-4 settling" x="574.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.461s"/>
+  <rect class="day level-0 made-up" x="574.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.461s"/>
+  <rect class="day level-4 settling" x="586.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.366s"/>
+  <rect class="day level-1 made-up" x="586.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.366s"/>
+  <rect class="day level-4 settling" x="599.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.478s"/>
+  <rect class="day level-1 made-up" x="599.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.478s"/>
+  <rect class="day level-0" x="612.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="624.83" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="637.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.495s"/>
+  <rect class="day level-0 made-up" x="637.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.495s"/>
+  <rect class="day level-0" x="650.16" y="91.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="662.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.688s"/>
+  <rect class="day level-1 made-up" x="662.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.688s"/>
+  <rect class="day level-0 settling" x="675.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.713s"/>
+  <rect class="day level-1 made-up" x="675.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.713s"/>
+  <rect class="day level-4 settling" x="688.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.582s"/>
+  <rect class="day level-1 made-up" x="688.16" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.582s"/>
+  <rect class="day level-4 settling" x="700.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.538s"/>
+  <rect class="day level-1 made-up" x="700.83" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.538s"/>
+  <rect class="day level-0 settling" x="713.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.65s"/>
+  <rect class="day level-2 made-up" x="713.5" y="91.5" width="9" height="9" rx="1.5" style="animation-delay:1.65s"/>
+</g>
+<g class="weekday weekday-3">
+  <rect class="day level-0" x="54.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.765s"/>
+  <rect class="day level-2 made-up" x="67.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.765s"/>
+  <rect class="day level-4 settling" x="80.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.772s"/>
+  <rect class="day level-0 made-up" x="80.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.772s"/>
+  <rect class="day level-0" x="92.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="105.5" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-3 spark" x="105.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.773s"/>
+  <rect class="day level-4 settling" x="118.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.78s"/>
+  <rect class="day level-0 made-up" x="118.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.78s"/>
+  <rect class="day level-0 settling" x="130.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.879s"/>
+  <rect class="day level-1 made-up" x="130.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.879s"/>
+  <rect class="day level-0 settling" x="143.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.973s"/>
+  <rect class="day level-2 made-up" x="143.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.973s"/>
+  <rect class="day level-4 settling" x="156.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.928s"/>
+  <rect class="day level-0 made-up" x="156.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:0.928s"/>
+  <rect class="day level-0 settling" x="168.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.1s"/>
+  <rect class="day level-4 made-up" x="168.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.1s"/>
+  <rect class="day level-0" x="181.5" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="194.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.08s"/>
+  <rect class="day level-2 made-up" x="194.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.08s"/>
+  <rect class="day level-0" x="206.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="219.5" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="232.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="244.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.012s"/>
+  <rect class="day level-0 made-up" x="244.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.012s"/>
+  <rect class="day level-4 settling" x="257.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.05s"/>
+  <rect class="day level-0 made-up" x="257.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.05s"/>
+  <rect class="day level-0" x="270.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="282.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="295.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.061s"/>
+  <rect class="day level-1 made-up" x="295.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.061s"/>
+  <rect class="day level-0" x="308.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="320.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="333.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.25s"/>
+  <rect class="day level-0 made-up" x="333.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.25s"/>
+  <rect class="day level-0 settling" x="346.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.094s"/>
+  <rect class="day level-1 made-up" x="346.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.094s"/>
+  <rect class="day level-0" x="358.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-2 spark" x="358.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.088s"/>
+  <rect class="day level-4 settling" x="371.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.339s"/>
+  <rect class="day level-1 made-up" x="371.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.339s"/>
+  <rect class="day level-0" x="384.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="396.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.149s"/>
+  <rect class="day level-1 made-up" x="396.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.149s"/>
+  <rect class="day level-0 settling" x="409.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.431s"/>
+  <rect class="day level-1 made-up" x="409.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.431s"/>
+  <rect class="day level-4 settling" x="422.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.394s"/>
+  <rect class="day level-0 made-up" x="422.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.394s"/>
+  <rect class="day level-0" x="434.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="447.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.294s"/>
+  <rect class="day level-1 made-up" x="447.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.294s"/>
+  <rect class="day level-0 settling" x="460.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.319s"/>
+  <rect class="day level-1 made-up" x="460.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.319s"/>
+  <rect class="day level-4 settling" x="472.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.497s"/>
+  <rect class="day level-1 made-up" x="472.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.497s"/>
+  <rect class="day level-4 settling" x="485.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.519s"/>
+  <rect class="day level-0 made-up" x="485.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.519s"/>
+  <rect class="day level-0" x="498.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="510.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="523.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.555s"/>
+  <rect class="day level-0 made-up" x="523.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.555s"/>
+  <rect class="day level-0" x="536.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="548.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.644s"/>
+  <rect class="day level-2 made-up" x="548.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.644s"/>
+  <rect class="day level-0 settling" x="561.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.435s"/>
+  <rect class="day level-1 made-up" x="561.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.435s"/>
+  <rect class="day level-0" x="574.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="586.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.503s"/>
+  <rect class="day level-0 made-up" x="586.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.503s"/>
+  <rect class="day level-0" x="599.5" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="612.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="624.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.479s"/>
+  <rect class="day level-2 made-up" x="624.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.479s"/>
+  <rect class="day level-0" x="637.5" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="650.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.484s"/>
+  <rect class="day level-0 made-up" x="650.16" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.484s"/>
+  <rect class="day level-0 settling" x="662.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.561s"/>
+  <rect class="day level-1 made-up" x="662.83" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.561s"/>
+  <rect class="day level-4 settling" x="675.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.557s"/>
+  <rect class="day level-3 made-up" x="675.5" y="104.17" width="9" height="9" rx="1.5" style="animation-delay:1.557s"/>
+  <rect class="day level-0" x="688.16" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="700.83" y="104.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="713.5" y="104.17" width="9" height="9" rx="1.5"/>
+</g>
+<g class="weekday weekday-4">
+  <rect class="day level-0" x="54.83" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.879s"/>
+  <rect class="day level-0 made-up" x="67.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.879s"/>
+  <rect class="day level-0" x="80.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="80.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.878s"/>
+  <rect class="day level-4 settling" x="92.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.887s"/>
+  <rect class="day level-0 made-up" x="92.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.887s"/>
+  <rect class="day level-0" x="105.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="118.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.978s"/>
+  <rect class="day level-0 made-up" x="118.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.978s"/>
+  <rect class="day level-0 settling" x="130.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.98s"/>
+  <rect class="day level-3 made-up" x="130.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.98s"/>
+  <rect class="day level-0" x="143.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="156.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.802s"/>
+  <rect class="day level-2 made-up" x="156.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:0.802s"/>
+  <rect class="day level-0" x="168.83" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="181.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.05s"/>
+  <rect class="day level-1 made-up" x="181.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.05s"/>
+  <rect class="day level-0" x="194.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="194.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.09s"/>
+  <rect class="day level-4 settling" x="206.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.15s"/>
+  <rect class="day level-2 made-up" x="206.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.15s"/>
+  <rect class="day level-0" x="219.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="232.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="244.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.044s"/>
+  <rect class="day level-0 made-up" x="244.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.044s"/>
+  <rect class="day level-0" x="257.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="270.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.255s"/>
+  <rect class="day level-0 made-up" x="270.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.255s"/>
+  <rect class="day level-0 settling" x="282.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.249s"/>
+  <rect class="day level-1 made-up" x="282.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.249s"/>
+  <rect class="day level-4 settling" x="295.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.023s"/>
+  <rect class="day level-0 made-up" x="295.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.023s"/>
+  <rect class="day level-0 settling" x="308.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.153s"/>
+  <rect class="day level-1 made-up" x="308.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.153s"/>
+  <rect class="day level-0" x="320.83" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="333.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.253s"/>
+  <rect class="day level-0 made-up" x="333.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.253s"/>
+  <rect class="day level-0" x="346.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="358.83" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 spark" x="358.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.154s"/>
+  <rect class="day level-4 settling" x="371.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.089s"/>
+  <rect class="day level-0 made-up" x="371.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.089s"/>
+  <rect class="day level-4 settling" x="384.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.179s"/>
+  <rect class="day level-1 made-up" x="384.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.179s"/>
+  <rect class="day level-4 settling" x="396.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.324s"/>
+  <rect class="day level-0 made-up" x="396.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.324s"/>
+  <rect class="day level-0" x="409.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="422.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-3 spark" x="422.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.263s"/>
+  <rect class="day level-4 settling" x="434.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.467s"/>
+  <rect class="day level-2 made-up" x="434.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.467s"/>
+  <rect class="day level-0" x="447.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="460.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.436s"/>
+  <rect class="day level-4 made-up" x="460.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.436s"/>
+  <rect class="day level-4 settling" x="472.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.5s"/>
+  <rect class="day level-0 made-up" x="472.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.5s"/>
+  <rect class="day level-0 settling" x="485.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.446s"/>
+  <rect class="day level-1 made-up" x="485.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.446s"/>
+  <rect class="day level-4 settling" x="498.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.466s"/>
+  <rect class="day level-2 made-up" x="498.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.466s"/>
+  <rect class="day level-0" x="510.83" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="523.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.503s"/>
+  <rect class="day level-2 made-up" x="523.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.503s"/>
+  <rect class="day level-4 settling" x="536.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.618s"/>
+  <rect class="day level-0 made-up" x="536.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.618s"/>
+  <rect class="day level-4 settling" x="548.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.652s"/>
+  <rect class="day level-1 made-up" x="548.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.652s"/>
+  <rect class="day level-0" x="561.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="574.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="586.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.387s"/>
+  <rect class="day level-1 made-up" x="586.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.387s"/>
+  <rect class="day level-0 settling" x="599.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.425s"/>
+  <rect class="day level-2 made-up" x="599.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.425s"/>
+  <rect class="day level-0" x="612.16" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="624.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.461s"/>
+  <rect class="day level-0 made-up" x="624.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.461s"/>
+  <rect class="day level-4 settling" x="637.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.776s"/>
+  <rect class="day level-0 made-up" x="637.5" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.776s"/>
+  <rect class="day level-4 settling" x="650.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.546s"/>
+  <rect class="day level-0 made-up" x="650.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.546s"/>
+  <rect class="day level-0 settling" x="662.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.59s"/>
+  <rect class="day level-1 made-up" x="662.83" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.59s"/>
+  <rect class="day level-0" x="675.5" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="688.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.805s"/>
+  <rect class="day level-2 made-up" x="688.16" y="116.84" width="9" height="9" rx="1.5" style="animation-delay:1.805s"/>
+  <rect class="day level-0" x="700.83" y="116.84" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="713.5" y="116.84" width="9" height="9" rx="1.5"/>
+</g>
+<g class="weekday weekday-5">
+  <rect class="day level-0" x="54.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.914s"/>
+  <rect class="day level-0 made-up" x="67.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.914s"/>
+  <rect class="day level-0 settling" x="80.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.661s"/>
+  <rect class="day level-1 made-up" x="80.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.661s"/>
+  <rect class="day level-4 settling" x="92.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.87s"/>
+  <rect class="day level-0 made-up" x="92.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.87s"/>
+  <rect class="day level-0" x="105.5" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-2 spark" x="105.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.789s"/>
+  <rect class="day level-4 settling" x="118.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.888s"/>
+  <rect class="day level-0 made-up" x="118.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.888s"/>
+  <rect class="day level-0" x="130.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="143.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.786s"/>
+  <rect class="day level-2 made-up" x="143.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.786s"/>
+  <rect class="day level-4 settling" x="156.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.968s"/>
+  <rect class="day level-2 made-up" x="156.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.968s"/>
+  <rect class="day level-0" x="168.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-1 spark" x="168.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.82s"/>
+  <rect class="day level-0 settling" x="181.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.052s"/>
+  <rect class="day level-2 made-up" x="181.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.052s"/>
+  <rect class="day level-0" x="194.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="206.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.905s"/>
+  <rect class="day level-1 made-up" x="206.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.905s"/>
+  <rect class="day level-4 settling" x="219.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.891s"/>
+  <rect class="day level-0 made-up" x="219.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.891s"/>
+  <rect class="day level-0 settling" x="232.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.91s"/>
+  <rect class="day level-4 made-up" x="232.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.91s"/>
+  <rect class="day level-4" x="244.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="257.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.96s"/>
+  <rect class="day level-4 made-up" x="257.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:0.96s"/>
+  <rect class="day level-4 settling" x="270.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.152s"/>
+  <rect class="day level-3 made-up" x="270.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.152s"/>
+  <rect class="day level-0" x="282.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="295.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.224s"/>
+  <rect class="day level-0 made-up" x="295.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.224s"/>
+  <rect class="day level-0 settling" x="308.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.08s"/>
+  <rect class="day level-1 made-up" x="308.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.08s"/>
+  <rect class="day level-0" x="320.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-2 spark" x="320.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.051s"/>
+  <rect class="day level-4 settling" x="333.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.086s"/>
+  <rect class="day level-0 made-up" x="333.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.086s"/>
+  <rect class="day level-0 settling" x="346.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.244s"/>
+  <rect class="day level-2 made-up" x="346.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.244s"/>
+  <rect class="day level-0 settling" x="358.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.185s"/>
+  <rect class="day level-3 made-up" x="358.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.185s"/>
+  <rect class="day level-4 settling" x="371.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.104s"/>
+  <rect class="day level-1 made-up" x="371.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.104s"/>
+  <rect class="day level-0" x="384.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="396.83" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="409.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.108s"/>
+  <rect class="day level-4 made-up" x="409.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.108s"/>
+  <rect class="day level-0" x="422.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="434.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.318s"/>
+  <rect class="day level-3 made-up" x="434.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.318s"/>
+  <rect class="day level-4 settling" x="447.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.358s"/>
+  <rect class="day level-0 made-up" x="447.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.358s"/>
+  <rect class="day level-0" x="460.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="472.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.54s"/>
+  <rect class="day level-0 made-up" x="472.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.54s"/>
+  <rect class="day level-0" x="485.5" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="498.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.477s"/>
+  <rect class="day level-1 made-up" x="498.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.477s"/>
+  <rect class="day level-0 settling" x="510.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.458s"/>
+  <rect class="day level-3 made-up" x="510.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.458s"/>
+  <rect class="day level-0" x="523.5" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="536.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="548.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.31s"/>
+  <rect class="day level-0 made-up" x="548.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.31s"/>
+  <rect class="day level-0 settling" x="561.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.456s"/>
+  <rect class="day level-1 made-up" x="561.5" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.456s"/>
+  <rect class="day level-0" x="574.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="586.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.592s"/>
+  <rect class="day level-0 made-up" x="586.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.592s"/>
+  <rect class="day level-0" x="599.5" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="612.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.452s"/>
+  <rect class="day level-4 made-up" x="612.16" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.452s"/>
+  <rect class="day level-4 settling" x="624.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.541s"/>
+  <rect class="day level-2 made-up" x="624.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.541s"/>
+  <rect class="day level-0" x="637.5" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="650.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="662.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.758s"/>
+  <rect class="day level-4 made-up" x="662.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.758s"/>
+  <rect class="day level-0" x="675.5" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="688.16" y="129.5" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="700.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.595s"/>
+  <rect class="day level-2 made-up" x="700.83" y="129.5" width="9" height="9" rx="1.5" style="animation-delay:1.595s"/>
+</g>
+<g class="weekday weekday-6">
+  <rect class="day level-0" x="54.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="67.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.793s"/>
+  <rect class="day level-1 made-up" x="67.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.793s"/>
+  <rect class="day level-4 settling" x="80.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.911s"/>
+  <rect class="day level-2 made-up" x="80.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.911s"/>
+  <rect class="day level-0" x="92.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="105.5" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="118.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.843s"/>
+  <rect class="day level-0 made-up" x="118.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.843s"/>
+  <rect class="day level-0" x="130.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="143.5" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="156.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.889s"/>
+  <rect class="day level-2 made-up" x="156.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.889s"/>
+  <rect class="day level-4 settling" x="168.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.054s"/>
+  <rect class="day level-0 made-up" x="168.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.054s"/>
+  <rect class="day level-0 settling" x="181.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.986s"/>
+  <rect class="day level-3 made-up" x="181.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.986s"/>
+  <rect class="day level-4 settling" x="194.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.869s"/>
+  <rect class="day level-0 made-up" x="194.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.869s"/>
+  <rect class="day level-4" x="206.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0 settling" x="219.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.041s"/>
+  <rect class="day level-3 made-up" x="219.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.041s"/>
+  <rect class="day level-0" x="232.16" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="244.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.078s"/>
+  <rect class="day level-0 made-up" x="244.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.078s"/>
+  <rect class="day level-4 settling" x="257.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.971s"/>
+  <rect class="day level-0 made-up" x="257.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:0.971s"/>
+  <rect class="day level-0" x="270.16" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="282.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="295.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.027s"/>
+  <rect class="day level-0 made-up" x="295.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.027s"/>
+  <rect class="day level-0 settling" x="308.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.196s"/>
+  <rect class="day level-3 made-up" x="308.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.196s"/>
+  <rect class="day level-0 settling" x="320.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.084s"/>
+  <rect class="day level-2 made-up" x="320.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.084s"/>
+  <rect class="day level-4 settling" x="333.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.285s"/>
+  <rect class="day level-0 made-up" x="333.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.285s"/>
+  <rect class="day level-4 settling" x="346.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.128s"/>
+  <rect class="day level-0 made-up" x="346.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.128s"/>
+  <rect class="day level-0 settling" x="358.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.075s"/>
+  <rect class="day level-2 made-up" x="358.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.075s"/>
+  <rect class="day level-0" x="371.5" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-2 spark" x="371.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.077s"/>
+  <rect class="day level-4 settling" x="384.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.168s"/>
+  <rect class="day level-0 made-up" x="384.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.168s"/>
+  <rect class="day level-4 settling" x="396.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.232s"/>
+  <rect class="day level-0 made-up" x="396.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.232s"/>
+  <rect class="day level-0" x="409.5" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="422.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.366s"/>
+  <rect class="day level-0 made-up" x="422.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.366s"/>
+  <rect class="day level-4 settling" x="434.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.308s"/>
+  <rect class="day level-0 made-up" x="434.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.308s"/>
+  <rect class="day level-0 settling" x="447.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.377s"/>
+  <rect class="day level-1 made-up" x="447.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.377s"/>
+  <rect class="day level-0" x="460.16" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="472.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.356s"/>
+  <rect class="day level-2 made-up" x="472.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.356s"/>
+  <rect class="day level-4 settling" x="485.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.54s"/>
+  <rect class="day level-3 made-up" x="485.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.54s"/>
+  <rect class="day level-0 settling" x="498.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.38s"/>
+  <rect class="day level-1 made-up" x="498.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.38s"/>
+  <rect class="day level-0" x="510.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="523.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.295s"/>
+  <rect class="day level-0 made-up" x="523.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.295s"/>
+  <rect class="day level-4 settling" x="536.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.437s"/>
+  <rect class="day level-0 made-up" x="536.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.437s"/>
+  <rect class="day level-0 settling" x="548.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.351s"/>
+  <rect class="day level-1 made-up" x="548.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.351s"/>
+  <rect class="day level-0 settling" x="561.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.455s"/>
+  <rect class="day level-1 made-up" x="561.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.455s"/>
+  <rect class="day level-0 settling" x="574.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.348s"/>
+  <rect class="day level-4 made-up" x="574.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.348s"/>
+  <rect class="day level-4 settling" x="586.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.446s"/>
+  <rect class="day level-2 made-up" x="586.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.446s"/>
+  <rect class="day level-4 settling" x="599.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.472s"/>
+  <rect class="day level-3 made-up" x="599.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.472s"/>
+  <rect class="day level-0" x="612.16" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-0" x="624.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4" x="637.5" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-4 settling" x="650.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.466s"/>
+  <rect class="day level-0 made-up" x="650.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.466s"/>
+  <rect class="day level-0" x="662.83" y="142.17" width="9" height="9" rx="1.5"/>
+  <rect class="day level-3 spark" x="662.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.468s"/>
+  <rect class="day level-4 settling" x="675.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.818s"/>
+  <rect class="day level-1 made-up" x="675.5" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.818s"/>
+  <rect class="day level-4 settling" x="688.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.815s"/>
+  <rect class="day level-0 made-up" x="688.16" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.815s"/>
+  <rect class="day level-0 settling" x="700.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.571s"/>
+  <rect class="day level-4 made-up" x="700.83" y="142.17" width="9" height="9" rx="1.5" style="animation-delay:1.571s"/>
+</g>
+</g>
+<text class="graph-footer footer-count" x="40.67" y="172">Learn how we count contributions</text>
+<text class="graph-footer footer-word" x="40.67" y="172">Learn how we spell contributions</text>
+<text class="graph-footer" x="581.61" y="172">Less</text>
+<rect class="day level-0" x="608.23" y="162.83" width="9" height="9" rx="1.5"/>
+<rect class="day level-1" x="622.23" y="162.83" width="9" height="9" rx="1.5"/>
+<rect class="day level-2" x="636.23" y="162.83" width="9" height="9" rx="1.5"/>
+<rect class="day level-3" x="650.23" y="162.83" width="9" height="9" rx="1.5"/>
+<rect class="day level-4" x="664.23" y="162.83" width="9" height="9" rx="1.5"/>
+<text class="graph-footer" x="677.73" y="172">More</text>
+</svg>
+
+</svg>
