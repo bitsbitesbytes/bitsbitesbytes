@@ -25,15 +25,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/quest-graph-night.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/quest-graph-day.svg">
-    <img src="assets/quest-graph-day.svg" width="100%" alt="Bits' contribution graph, drawn like GitHub's: a year of green squares glitches for a moment and settles on the word BitsBitesBytes, under the heading 1 word in the last year">
+    <img src="assets/quest-graph-day.svg" width="100%" alt="Bits' contribution graph, drawn like GitHub's: a year of green squares, then Goose rises out of the grid in his security helmet, clearing every square, and honks twice while the squares beside him spell Honk!; once he ducks back down the word BitsBitesBytes types itself in under the heading 1 word in the last year, and every few seconds he pops up to clear it and honk again">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=28106A&amp;border=FFC533&amp;stroke=FFC533&amp;ring=FFC533&amp;fire=FF8AC4&amp;currStreakNum=FBF3E0&amp;sideNums=FBF3E0&amp;currStreakLabel=FFC533&amp;sideLabels=F1E4C6&amp;dates=C9C2F0&amp;border_radius=24&amp;card_width=165&amp;hide_current_streak=true&amp;hide_longest_streak=true">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24&amp;card_width=165&amp;hide_current_streak=true&amp;hide_longest_streak=true">
-    <img src="https://streak-stats.demolab.com/?user=bitsbitesbytes&amp;background=FBF3E0&amp;border=2336C7&amp;stroke=FFC533&amp;ring=4E1FAE&amp;fire=FF8AC4&amp;currStreakNum=2336C7&amp;sideNums=2336C7&amp;currStreakLabel=4E1FAE&amp;sideLabels=2336C7&amp;dates=172488&amp;border_radius=24&amp;card_width=165&amp;hide_current_streak=true&amp;hide_longest_streak=true" width="32%" alt="Bits' total contributions on GitHub">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/total-contributions-night.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/total-contributions-day.svg">
+    <img src="assets/total-contributions-day.svg" width="32%" alt="Bits' total contributions, locked in the guild's chest under a padlock: every few seconds a gold coin marked +1 flips over the lid and drops in through the slot, the chest bumps and the padlock rattles, from Sep 9, 2023, locked away">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/current-streak-night.svg">

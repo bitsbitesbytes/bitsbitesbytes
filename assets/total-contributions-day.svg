@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 195" width="165" height="195" role="img" aria-labelledby="total-title">
+<title id="total-title">Bits' total contributions, locked in the guild's chest under a padlock: every few seconds a gold coin marked +1 flips over the lid and drops in through the slot, the chest bumps and the padlock rattles, from Sep 9, 2023, locked away</title>
+<!-- the total contributions tile on the cream card, like the streak service's tile beside it in light mode -->
+
+<style>/* the Quest log's total contributions tile in the colours the README gives the streak service's tile beside it: the
+   cream card for light mode and the night sky for dark mode, with the service's own lettering; the chest is the
+   necromancer's purple banded in the mage's gold */
+.total-tile {
+  --card: #fbf3e0;
+  --card-edge: #2336c7;
+  --label: #2336c7;
+  --range: #172488;
+  --chest-edge: #2336c7;
+}
+.total-tile-at-night {
+  --card: #28106a;
+  --card-edge: #ffc533;
+  --label: #f1e4c6;
+  --range: #c9c2f0;
+  --chest-edge: #ffc533;
+}
+.total-card {
+  fill: var(--card);
+  stroke: var(--card-edge);
+}
+.total-label,
+.total-range {
+  font-family: 'Segoe UI', Ubuntu, sans-serif;
+  text-anchor: middle;
+}
+.total-label {
+  font-size: 14px;
+  fill: var(--label);
+}
+.total-range {
+  font-size: 12px;
+  fill: var(--range);
+}
+.chest-wood {
+  fill: #4e1fae;
+}
+.chest-trim {
+  fill: #ffc533;
+}
+.chest-rim {
+  stroke: var(--chest-edge);
+  stroke-width: 1.5;
+}
+.chest-outline {
+  fill: none;
+  stroke: var(--chest-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.chest-slot {
+  fill: #1c0f4d;
+}
+.padlock-shackle {
+  fill: none;
+  stroke: #ffc533;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.padlock-body {
+  fill: #ffc533;
+  stroke: var(--chest-edge);
+  stroke-width: 1.5;
+}
+.padlock-keyhole {
+  fill: #1c0f4d;
+}
+.coin {
+  fill: #ffc533;
+  stroke: #b8860b;
+  stroke-width: 1.5;
+}
+.coin-rim {
+  fill: none;
+  stroke: #ffe08a;
+  stroke-width: 1.2;
+}
+.coin-mark {
+  font-family: 'Segoe UI', Ubuntu, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #2336c7;
+}
+.slot-sparkle {
+  fill: #ff8ac4;
+  scale: 0;
+}
+
+/* one four second round: the coin appears over the lid, flips twice, drops through the slot at 1.1 seconds and is
+   gone by 1.5, then the chest bumps, the padlock rattles and the slot sparkles; standing still, the coin waits over
+   the slot */
+.coin-drop {
+  animation: coin-drop 4s infinite;
+}
+@keyframes coin-drop {
+  0% {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.6;
+    animation-timing-function: ease-out;
+  }
+  7.5% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  27.5% {
+    opacity: 1;
+    translate: 0 0;
+    animation-timing-function: ease-in;
+  }
+  37.5% {
+    opacity: 1;
+    translate: 0 40px;
+  }
+  37.6%,
+  100% {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+.coin-flip {
+  animation: coin-flip 4s ease-in-out infinite;
+}
+@keyframes coin-flip {
+  0%,
+  7.5% {
+    scale: 1 1;
+  }
+  12.5% {
+    scale: 0.12 1;
+  }
+  17.5% {
+    scale: 1 1;
+  }
+  22.5% {
+    scale: 0.12 1;
+  }
+  27.5%,
+  100% {
+    scale: 1 1;
+  }
+}
+.chest-bump {
+  animation: chest-bump 4s ease-out infinite;
+}
+@keyframes chest-bump {
+  0%,
+  37.5% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 2.5px;
+  }
+  45% {
+    translate: 0 -1px;
+  }
+  50%,
+  100% {
+    translate: 0 0;
+  }
+}
+.padlock-rattle {
+  animation: padlock-rattle 4s ease-in-out infinite;
+}
+@keyframes padlock-rattle {
+  0%,
+  37.5% {
+    rotate: 0deg;
+  }
+  40% {
+    rotate: -14deg;
+  }
+  44% {
+    rotate: 10deg;
+  }
+  48% {
+    rotate: -6deg;
+  }
+  52% {
+    rotate: 3deg;
+  }
+  56%,
+  100% {
+    rotate: 0deg;
+  }
+}
+.slot-sparkle {
+  animation: slot-sparkle 4s ease-out infinite;
+}
+.slot-sparkle-late {
+  animation-delay: 0.12s;
+}
+@keyframes slot-sparkle {
+  0%,
+  37.5% {
+    scale: 0;
+    rotate: 0deg;
+  }
+  42% {
+    scale: 1.2;
+  }
+  50%,
+  100% {
+    scale: 0;
+    rotate: 90deg;
+  }
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<svg x="0" y="0" width="165" height="195" viewBox="0 0 165 195" class="total-tile">
+<defs>
+  <clipPath id="total-tile-edge"><rect width="165" height="195" rx="24"/></clipPath>
+  <clipPath id="chest-slot-mouth"><rect width="165" height="52.5"/></clipPath>
+</defs>
+<g clip-path="url(#total-tile-edge)">
+  <rect class="total-card" x="0.5" y="0.5" width="164" height="194" rx="24"/>
+
+  <g transform="translate(82.5 77)"><g class="chest-bump">
+    <path class="chest-wood" d="M-34 -8V-12Q-34 -27 -19 -27H19Q34 -27 34 -12V-8Z"/>
+    <rect class="chest-wood" x="-34" y="-8" width="68" height="30" rx="4"/>
+    <rect class="chest-trim" x="-22" y="-26.4" width="5" height="48.4"/>
+    <rect class="chest-trim" x="17" y="-26.4" width="5" height="48.4"/>
+    <rect class="chest-trim chest-rim" x="-35" y="-10.5" width="70" height="5" rx="1.5"/>
+    <path class="chest-outline" d="M-34 -8V-12Q-34 -27 -19 -27H19Q34 -27 34 -12V-8M-34 -8V18Q-34 22 -30 22H30Q34 22 34 18V-8"/>
+    <rect class="chest-slot" x="-11" y="-26" width="22" height="3.6" rx="1.8"/>
+
+    <g transform="translate(0 -9)"><g class="padlock-rattle">
+      <path class="padlock-shackle" d="M-4.5 7V4.5A4.5 4.5 0 0 1 4.5 4.5V7"/>
+      <rect class="padlock-body" x="-7" y="7" width="14" height="12" rx="2.5"/>
+      <circle class="padlock-keyhole" cy="11.8" r="1.8"/>
+      <path class="padlock-keyhole" d="M-1 12.4L0 16.4L1 12.4Z"/>
+    </g></g>
+  </g></g>
+
+  <g clip-path="url(#chest-slot-mouth)">
+    <g transform="translate(82.5 24)"><g class="coin-drop"><g class="coin-flip">
+      <circle class="coin" r="10.5"/>
+      <circle class="coin-rim" r="7.6"/>
+      <text class="coin-mark" y="3.9">+1</text>
+    </g></g></g>
+  </g>
+
+  <g transform="translate(66 47)"><path class="slot-sparkle" d="M0 -5L1.2 -1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2 -1.2Z"/></g>
+  <g transform="translate(100 44)"><path class="slot-sparkle slot-sparkle-late" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z"/></g>
+
+  <text class="total-label" x="82.5" y="116">Total Contributions</text>
+  <text class="total-range" x="82.5" y="146">Sep 9, 2023 - Locked away</text>
+</g>
+</svg>
+
+</svg>
